@@ -1,12 +1,12 @@
 \documentclass[12pt]{report}
 
 % ---------------- PACKAGES ----------------
-\usepackage[spanish]{babel}
+\usepackage[spanish, es-nodecimaldot]{babel}
 \usepackage{csquotes}
 \usepackage[T1]{fontenc}
 \usepackage{setspace}
 \usepackage[
-top=0.5cm,
+top=2.5cm,
 bottom=2.5cm,
 left=3cm,
 right=2.5cm
@@ -74,7 +74,7 @@ right=2.5cm
 {Capítulo \thechapter.}
 {0.2em}
 {}
-
+\titlespacing*{\chapter}{15pt}{0pt}{15pt}
 \begin{document}
 \input{Portada.tex}
 \newpage
@@ -86,51 +86,33 @@ right=2.5cm
 \input{Resumen.tex}
 \addcontentsline{toc}{chapter}{Resumen} 
 
-\begin{comment}
-\chapter*{Abstract}
-\input{Abstract.tex}
-\addcontentsline{toc}{chapter}{Abstract} 
-\end{comment}
 
 
 \tableofcontents
-\onehalfspacing
 
-\listoffigures
+
+\begingroup
+\linespread{0.98}\selectfont\listoffigures
+\endgroup
+
 \listoftables
  \newpage 
 \section*{Lista de Abreviaturas}
 \addcontentsline{toc}{chapter}{Lista de abreviaturas} 
 \begin{description}[font=\bfseries]
     \item[ABS:] Acrilonitrilo Butadieno Estireno
-    \item[AM:] Additive Manufacturing (Manufactura Aditiva)
-    \item[ASTM:] American Society for Testing and Materials
     \item[CAD:] Computer-Aided Design (Diseño Asistido por Computadora)
-    \item[CNC:] Control Numérico Computarizado
+    \item[CFD:] Computational Fluid Dynamics (Dinámica de Fluidos Computacional)
     \item[FDM:] Fused Deposition Modeling (Modelado por Deposición Fundida)
+    \item[FFF:] Fused Filament Fabrication (Fabricación por Filamento Fundido)
     \item[G-Code:] Código de control numérico para impresoras 3D
-    \item[GT2:] Tipo de correa dentada y polea
-    \item[ISO:] International Organization for Standardization
-    \item[NEMA:] National Electrical Manufacturers Association (estándar para motores paso a paso)
-    \item[PETG:] Tereftalato de Polietileno Glicol
     \item[PID:] Proporcional-Integral-Derivativo
     \item[PLA:] Ácido Poliláctico
-    \item[PTFE:] Politetrafluoroetileno (Teflón)
     \item[PWM:] Pulse Width Modulation (Modulación por Ancho de Pulso)
     \item[RAMPS:] RepRap Arduino Mega Pololu Shield (placa de control)
     \item[RepRap:] Replicating Rapid Prototyper (Proyecto de impresora 3D autorreplicable)
-    \item[SLA:] Estereolitografía
-    \item[SLS:] Sinterizado Selectivo por Láser
     \item[STL:] Standard Tessellation Language (Formato de archivo para impresión 3D)
 \end{description}
-
-\section*{Glosario}
-\begin{itemize}
-\item \textbf{Adhesión interlaminar}: Unión entre capas en una impresión 3D.
-\item \textbf{Altura de capa}: Espesor de cada capa depositada en el proceso FDM.
-\end{itemize}
-
-
 \chapter{Introducción}
 \pagenumbering{arabic}
 \input{Introduccion.tex}
@@ -153,7 +135,10 @@ right=2.5cm
 \input{Discusion.tex}
 
 \chapter{Referencias bibliográficas}
-\printbibliography[heading=none] 
+\begingroup
+\linespread{0.92}\selectfont\printbibliography[heading=none] 
+\endgroup
+
 
 
 

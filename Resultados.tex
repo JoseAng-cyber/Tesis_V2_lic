@@ -35,6 +35,10 @@ Estas dimensiones permiten ubicar el equipo sobre una mesa
 de trabajo convencional y son compatibles con el espacio disponible en un 
 laboratorio de prototipado.
 
+Para el caso del área de impresión efectiva resulto en $200 \times 200 \times 173\text{ mm}$, determinado a partir de una superficie de impresión de vidrio de $200 \times 200\text{ mm}$ y una altura libre de $173\text{ mm}$. Para garantizar la integridad del sistema y evitar colisiones por sobre-recorrido o retracciones en el eje $Z$, se estableció un volumen operativo seguro de $200 \times 200 \times 170\text{ mm}$.
+
+
+
 \subsection{Componentes auxiliares integrados}
 
 Además del módulo de extrusión, el equipo incorpora los siguientes 
@@ -93,7 +97,7 @@ La reducción de masa del conjunto fue de 157 g, equivalente a 24.2 $\%$ respect
 \section{Validación funcional}
 \label{sec:validacion_movimiento}
 \subsection{Precisión del posicionamiento}
-Después de la calibración de pasos por milímetro se comparó el desplazamiento programado con el desplazamiento medido. Los datos disponibles muestran errores inferiores a 0.3 % en los tres ejes evaluados.
+Después de la calibración de pasos por milímetro se comparó el desplazamiento programado con el desplazamiento medido.
 
 
 \begin{table}[htbp]
@@ -121,7 +125,7 @@ Estos resultados indican una correspondencia cercana entre el movimiento ordenad
 \subsection{Comportamiento térmico}
 \label{sec:validacion_termica}
 Tras aplicar el procedimiento de calibración descrito en la 
-sección~\ref{sec:calibracion_termica}, se obtuvieron las constantes de 
+Sección~\ref{sec:calibracion_termica}, se obtuvieron las constantes de 
 control PID para el hotend y para la cama calefactada. La 
 Tabla~\ref{tab:pid_final} presenta los valores finales incorporados al 
 firmware.
@@ -160,30 +164,7 @@ firmware.
     \end{tabular}
 \end{table}
 
-% ============================================================
-% CÓMO OBTENER LAS TABLAS DE TEMPERATURA PROGRAMADA VS ALCANZADA:
-%
-% Estas pruebas verifican la precisión del control en estado estable.
-% 
-% Procedimiento para el hotend:
-%   1. Enviar M104 S200  (o usar el menú de la impresora para fijar 200°C)
-%   2. Esperar 2 minutos a que se estabilice.
-%   3. Leer la temperatura actual desde la pantalla o con M105.
-%   4. Anotar el valor.
-%   5. Repetir con 210°C y 220°C.
-%
-% Procedimiento para la cama:
-%   Igual, pero con M140 S60, luego S70 y S80.
-%   La cama tarda más en estabilizarse, esperar 5 minutos.
-%
-% Toma al menos 3 lecturas por temperatura y promedia.
-% ============================================================
-
-
-La Tabla~\ref{tab:temp_hotend} presenta las temperaturas programadas y 
-alcanzadas en el hotend para tres valores de referencia, mientras que la 
-Tabla~\ref{tab:temp_cama} presenta los resultados equivalentes para la cama 
-calefactada.
+Con el propósito de evaluar la precisión y el desempeño del sistema de control térmico del equipo, se realizaron pruebas en régimen estacionario bajo diferentes puntos de consigna representativos para la extrusión de materiales termoplásticos. La Tabla~\ref{tab:temp_hotend} detalla la comparación entre las temperaturas programadas y las efectivamente alcanzadas y estabilizadas en el \textit{hotend}, evidenciando una desviación máxima inferior a \qty{0.2}{\celsius}, lo cual confirma la adecuada respuesta y sintonización de los parámetros de control del fusor.
 
 \begin{table}[htbp]
     \centering
@@ -200,6 +181,10 @@ calefactada.
     \end{tabular}
 \end{table}
 
+De manera análoga, para verificar la capacidad de retención térmica y la respuesta transitoria de la superficie de apoyo, se evaluó el comportamiento de la cama calefactada en un rango de temperatura orientado a garantizar una correcta adherencia de la primera capa. Los resultados recopilados en la Tabla~\ref{tab:temp_cama} demuestran una alta concordancia con el valor de referencia, registrando errores en estado estacionario despreciables que descartan pérdidas térmicas significativas a través de la plataforma de vidrio y validan la eficiencia del bloque calefactor.
+
+
+
 \begin{table}[htbp]
     \centering
     \caption{Temperatura programada frente a alcanzada en la cama caliente.}
@@ -215,206 +200,64 @@ calefactada.
     \end{tabular}
 \end{table}
 
-% ============================================================
-% CÓMO OBTENER LA GRÁFICA DE TEMPERATURA VS TIEMPO:
-%
-% Esta prueba mide la estabilidad dinámica durante la impresión real.
-%
-% Método 1 (con Pronterface / OctoPrint):
-%   1. Cargar una pieza de prueba (ej. cubo de 20x20x20 mm).
-%   2. En Pronterface: pestaña "Temperature Graph" o 
-%      en OctoPrint: pestaña "Temperature".
-%   3. Iniciar la impresión.
-%   4. La gráfica se genera automáticamente.
-%   5. Capturar la pantalla después de 10-15 min de impresión.
-%
-% Método 2 (registro manual):
-%   1. Durante la impresión, enviar M105 cada 30 segundos.
-%   2. Anotar: tiempo, temperatura actual, temperatura objetivo.
-%   3. Repetir durante 10-15 minutos.
-%   4. Graficar en Excel o Python (tiempo vs temperatura).
-%
-% Análisis a reportar:
-%   - Variación máxima (temp. máx - temp. mín).
-%   - Desviación estándar.
-%   - Si la variación es ≤ ±2°C, el control es estable.
-% ============================================================
-
-La Figura~\ref{fig:grafica_temperatura} presenta el comportamiento de la temperatura del hotend durante una impresión de prueba de 15 minutos. El registro se realizó con el software [COMPLETAR: Pronterface/OctoPrint/Otro].
+La Figura~\ref{fig:respuesta_termica_hotend} presenta la respuesta térmica transitoria y en estado estacionario del \textit{hotend} al pedir la temperatura de \qty{195}{\celsius}. El registro de los datos se realizó mediante la adquisición de los comandos de temperatura en el software Printrun, procesados posteriormente con un script en Python para su filtrado y representación gráfica.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{Graficas_comportamiento_termico/respuesta_termica_hotend.png}
-    \caption{Respuesta termica del hotend}
+    \includegraphics[width=0.7\linewidth]{Graficas_comportamiento_termico/respuesta_termica_hotend.png}
+    \caption{Respuesta termica del hotend.}
     \label{fig:respuesta_termica_hotend}
 \end{figure}
 
-
-
-\begin{comment}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{Grafica_temperatura_hotend.png}
-    \caption{Respuesta térmica del hotend durante la impresión.}
-    \label{fig:grafica_temperatura}
-\end{figure}
-\end{comment}
-
-
-Durante el período registrado, la temperatura del hotend se mantuvo dentro de un rango de \qty{\pm 0000}{\celsius} respecto a la temperatura de referencia, con una desviación estándar de \qty{0000}{\celsius}. Este resultado indica que el lazo de control mantiene la temperatura estable incluso ante las demandas dinámicas del proceso de extrusión.
-
-% ============================================================
-% CÓMO OBTENER EL TIEMPO DE CALENTAMIENTO:
-%
-% Procedimiento:
-%   1. Con la impresora a temperatura ambiente (registrar la temp. inicial).
-%   2. Enviar M104 S200 y arrancar un cronómetro.
-%   3. Detener el cronómetro cuando la temperatura alcance 200°C.
-%   4. Anotar el tiempo.
-%   5. Repetir con la cama: M140 S60, medir tiempo hasta 60°C.
-% ============================================================
-
-La Tabla~\ref{tab:tiempo_calentamiento} presenta el tiempo requerido por 
-cada componente para alcanzar su temperatura de operación desde temperatura 
-ambiente, así como la variación en estado estable una vez alcanzada la 
-referencia.
+Como se observa en la gráfica, el sistema presenta un tiempo de subida de \qty{155.0}{\second} hasta alcanzar el valor programado. Una vez estabilizado el lazo de control PID, la temperatura del \textit{hotend} se mantuvo en un rango de \qty{\pm 0.2}{\celsius} respecto al punto programado, con una desviación estándar menor a \qty{0.1}{\celsius}. Estos indicadores confirman una sintonización adecuada del lazo de control, garantizando estabilidad térmica y una rápida amortiguación ante los transitorios de calentamiento inicial.
 
 \textbf{Cama caliente}
 
+La Figura~\ref{fig:respuesta_termica_cama} ilustra la respuesta transitoria y el tiempo de estabilización de la cama calefactada a una temperatura programada de \qty{50}{\celsius}. Al igual que en el subsistema anterior, la adquisición se efectuó mediante el registro de comandos del software Printrun y su posterior procesamiento algorítmico en Python.
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{Graficas_comportamiento_termico/respuesta_termica_cama.pdf}
-    \caption{Respuesta térmica de la cama caliente}
-    \label{fig:respuesta_termica_cama_caliente}
+    \includegraphics[width=0.7\linewidth]{Graficas_comportamiento_termico/respuesta_termica_cama.png}
+    \caption{Respuesta térmica de la cama caliente.}
+    \label{fig:respuesta_termica_cama}
 \end{figure}
 
-\begin{comment}
-    
+Como se aprecia en el registro, la cama alcanza la temperatura de referencia tras un tiempo de estabilización de \qty{210.0}{\second}, mostrando una curva de calentamiento suave y sin sobreimpulsos. Una vez alcanzado el valor programado, el sistema de control mantiene la temperatura estable dentro de una variación mínima, lo que válida correcto funcionamiento y distribución de calor en la plataforma.
 
-\begin{table}[htbp]
-    \centering
-    \caption{Tiempo de calentamiento y variación en estado estable.}
-    \label{tab:tiempo_calentamiento}
-    \begin{tabular}{lcc}
-        \toprule
-        \textbf{Componente} & \textbf{Tiempo de calentamiento} & 
-        \textbf{Variación en estado estable} \\
-        \midrule
-        Hotend        & [dato] s & \(\pm\)[dato]\celsius \\
-        Cama calefactada & [dato] s & \(\pm\)[dato]\celsius \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-
-\begin{comment}
-    
-
-     \begin{table}[htbp]
-    \centering
-    \caption{Tabla de tiempo de calentamiento y variación en estado estable para hotend y cama.}
-    \label{tab:temp_cama3}
-    \begin{tabular}{ccc}
-        \toprule
-        \textbf{Prueba / Ensayo} & \textbf{Temp. Programada} & \textbf{Temp. Alcanzada} \\
-        \midrule
-        1 & \qty{60}{\celsius} & \qty{59.8}{\celsius} \\
-        2 & \qty{70}{\celsius} & \qty{70.1}{\celsius} \\
-        3 & \qty{80}{\celsius} & \qty{80.2}{\celsius} \\
-        \bottomrule
-    \end{tabular}
-\end{table}
-
-\end{comment}   
-
-\subsection{Validación del sistema de enfriamiento}
+\subsection{Evaluación del sistema de disipación del hotend}
 \label{sec:validacion_enfriamiento}
 
-El sistema de enfriamiento del hotend tiene como propósito evacuar el calor residual del disipador para evitar que se propague hacia la zona fría del hotend y provoque el ablandamiento prematuro del filamento (\textit{heat creep}). Para evaluar la efectividad del sistema desarrollado, se realizaron mediciones de temperatura en el disipador del hotend bajo distintas condiciones de disipación.
+El sistema de enfriamiento del \textit{hotend} tiene como propósito evacuar el calor residual del disipador para evitar que se propague hacia la zona fría y provoque el ablandamiento prematuro del filamento (\textit{heat creep}). Para evaluar la efectividad térmica del diseño, se implementó un método de adquisición basado en la lectura dual de temperaturas a través del firmware de la impresora.
 
-Para las mediciones se utilizó un termopar tipo K colocado en la superficie 
-externa del disipador del hotend, a media altura. La Figura~\ref{fig:posicion_sensor} muestra la ubicación exacta del sensor. En todas las pruebas se mantuvo el mismo punto de medición y se esperó un tiempo de 5 minutos a que la temperatura se estabilizara antes de registrar cada lectura. La temperatura del bloque calefactor se mantuvo en \qty{200}{\celsius} como referencia en todos los casos.
+Para las mediciones, se desconectó temporalmente el puerto del sensor de la cama caliente de la placa de control y se conectó en su lugar un termistor configurado como sonda externa. Este sensor auxiliar se adosó físicamente al cuerpo del disipador del \textit{hotend}, mientras que el termistor original continuó monitoreando el bloque calefactor. Mediante el software Printrun, se programó una temperatura de referencia de \qty{195}{\celsius} en el bloque, registrando de forma simultánea y automatizada la evolución temporal de ambas temperaturas (bloque calefactor y cuerpo del disipador) hasta alcanzar el estado estacionario.
 
-La Tabla~\ref{tab:disipacion} presenta las temperaturas registradas en el disipador bajo cada condición evaluada.
-    
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{Graficas_comportamiento_termico/respuesta_termica_hotend_vs_cuerpo.pdf}
-    \caption{Temperatura bloque vs cuerpo del hotend sin disipacion}
+    \includegraphics[width=0.7\linewidth]{Graficas_comportamiento_termico/respuesta_termica_hotend_vs_cuerpo.pdf}
+    \caption{Respuesta térmica comparativa entre el bloque calefactor y el cuerpo del \textit{hotend} sin disipación forzada.}
     \label{fig:bloque_vs_cuerpo_sin_disipacion}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{Graficas_comportamiento_termico/respuesta_termica_compacta3.pdf}
-    \caption{Temperatura bloque vs cuerpo del hotend con disipacion}
+    \includegraphics[width=0.7\linewidth]{Graficas_comportamiento_termico/respuesta_termica_hotend_vs_cuerpo_con_disipacion.png}
+    \caption{Respuesta térmica comparativa entre el bloque calefactor y el cuerpo del \textit{hotend} con el sistema de disipación activo.}
     \label{fig:bloque_vs_cuerpo_con_disipacion}
 \end{figure}
-
-
-\begin{table}[htbp]
-    \centering
-    \caption{Temperaturas registradas en el disipador del hotend bajo distintas condiciones de disipación.}
-    \label{tab:disipacion}
-    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c c}
-        \toprule
-        \textbf{Condición} & \textbf{Temperatura en disipador} & 
-        \textbf{Temperatura en bloque calefactor} \\
-        \midrule
-        Sin disipador & \qty{71}{\celsius} & \qty{200}{\celsius} \\
-        Con disipador & \qty{41}{\celsius} & \qty{200}{\celsius} \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
-
-La incorporación de la base estructural de aluminio redujo la temperatura 
-del disipador de \qty{71}{\celsius} a \qty{41}{\celsius}, lo que representa 
-una disminución de \qty{30}{\celsius}, equivalente a una reducción del 
-42.25\% respecto a la condición sin disipación. La adición del ventilador 
-redujo la temperatura en \qty{11111}{\celsius} adicionales, alcanzando un valor final de \qty{11111}{\celsius} y una reducción total del 99\% respecto a la condición inicial.
-
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\linewidth]{Evidencia_posicion_sensor.jpeg}
-    \caption{Evidencia posicionamiento de sensor de pruebas}
+    \caption{Evidencia del posicionamiento de la sonda de prueba en el cuerpo del disipador.}
     \label{fig:posicion_sensor}
 \end{figure}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.5\linewidth]{Graficas_comportamiento_termico/enfriamiento_termica_hotend.pdf}
-    \caption{Curva de enfriamiento del hotend}
-    \label{fig:curva_enfriamiento_hotend}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.5\linewidth]{Graficas_comportamiento_termico/enfriamiento_termica_cama.pdf}
-    \caption{Curva de enfriamiento de la cama caliente}
-    \label{fig:curva_enfriamiento_cama_caliente}
-\end{figure}
+Como se aprecia en la Figura~\ref{fig:bloque_vs_cuerpo_sin_disipacion} y la Figura~\ref{fig:bloque_vs_cuerpo_con_disipacion}, el registro simultáneo permitió cuantificar el gradiente térmico generado entre la zona caliente y el disipador. La incorporación del sistema de disipación y ventilación limitó de forma exitosa la propagación de calor hacia la sección superior, manteniendo la temperatura del cuerpo del \textit{hotend} en niveles seguros muy por debajo del punto de reblandecimiento del filamento durante la operación en régimen permanente.
 
 \subsection{Calibracion del extrusor}
 \label{sec:validacion_extrusion}
 
-Tras aplicar el procedimiento de calibración descrito en la 
-sección~\ref{sec:calibracion_extrusor}, se verificó la cantidad de filamento 
-suministrada por el mecanismo de alimentación. La 
-Tabla~\ref{tab:calibracion_extrusor} presenta los resultados de la prueba de 
-verificación. Pasos por unidad originales: 97.66.
-
-% ============================================================
-% CÓMO OBTENER LOS DATOS:
-%
-% Esta prueba ya la hiciste durante la calibración (sección 6.6.3).
-% Solo necesitas recuperar los valores que anotaste:
-%   - Longitud programada: 100 mm
-%   - Longitud medida: [el valor real que mediste]
-%   - Error absoluto: [programada - medida]
-%   - Error (%): [(error absoluto / programada) × 100]
-%   - Pasos/mm finales: [el valor que quedó en el firmware]
-% ============================================================
+Tras aplicar el procedimiento de calibración, se verificó la cantidad de filamento suministrada por el mecanismo de alimentación. A partir de una orden de \qty{100.0}{\mm} de filamento, el sistema extruyó inicialmente \qty{102.14}{\mm} con el valor anterior de pasos por milímetro (97.66). 
 
 \begin{table}[htbp]
     \centering
@@ -436,6 +279,23 @@ verificación. Pasos por unidad originales: 97.66.
     \end{tabular}
 \end{table}
 
+
+Para determinar el nuevo valor de pasos por milímetro del extrusor, se parte de la relación de proporcionalidad entre la longitud de filamento solicitada y la efectivamente suministrada:
+
+\begin{equation}
+    E_{\mathrm{nuevo}} = E_{\mathrm{actual}} \cdot \frac{L_{\mathrm{programada}}}{L_{\mathrm{medida}}}
+    \label{eq:correccion_pasos_extrusor}
+\end{equation}
+
+Sustituyendo los valores obtenidos durante la prueba experimental ($E_{\mathrm{actual}} = 97.66\text{ pasos/mm}$, $L_{\mathrm{programada}} = \qty{100.0}{\mm}$ y $L_{\mathrm{medida}} = \qty{102.14}{\mm}$):
+
+\begin{equation}
+    E_{\mathrm{nuevo}} = 97.66 \cdot \frac{100.0}{102.14} \approx 95.61\text{ pasos/mm}
+\end{equation}
+
+
+Para corregir esta desviación, se ajustó el parámetro en el firmware a \textbf{95.61 pasos/mm}. 
+
 \begin{table}[htbp]
     \centering
     \caption{Verificación de la calibración del extrusor ($n = 5$ muestras).}
@@ -448,11 +308,12 @@ verificación. Pasos por unidad originales: 97.66.
         Longitud medida promedio     & \qty{102.14}{\mm} \\
         Error absoluto               & \qty{+2.14}{\mm} \\
         Error relativo               & $+2.14 \%$ \\
-        Pasos por milímetro finales  & [95.61 $\frac{pasos}{unidad}$] \\
+        Pasos por milímetro finales  & 95.61\text{pasos/mm} \\
         \bottomrule
     \end{tabular}
 \end{table}
 
+Tras aplicar este cambio, se realizó una medición de control en la cual el sistema suministró una longitud de \textbf{99.7 mm}, lo que representa un error absoluto de \textbf{$-0.3$ mm} y un error relativo de apenas \textbf{$-0.30\%$}, confirmando la correcta sintonización del mecanismo de alimentación.
 % ============================================================
 % CÓMO VERIFICAR LA AUSENCIA DE DEFORMACIÓN DEL SOPORTE:
 %
@@ -483,7 +344,7 @@ forzada cumplen su función durante la operación normal del equipo.
 
 \subsection{Precisión dimensional}
 
-Evaluando la precisión del equipo conseguido se llegaron a los valores mostrados en la Tabla~\ref{tab:cubos_calibracion}. Donde estan enlistadas las dimensiones de cubos de prueba. Las dimensiones se midieron con un vernier marca Truper con resolución de \qty{0.02}{\mm}. 
+Evaluando la precisión del equipo conseguido se llegaron a los valores mostrados en la Tabla~\ref{tab:cubos_calibracion}, donde estan enlistadas las dimensiones de cubos de prueba. Las dimensiones se midieron con un vernier marca Truper con resolución de \qty{0.02}{\mm}. 
 
 \begin{table}[htbp]
     \centering
@@ -504,9 +365,7 @@ Evaluando la precisión del equipo conseguido se llegaron a los valores mostrado
 \subsection{Pruebas geométricas}
 \label{subsec:pruebas_geometricas}
 
-Se realizaron pruebas geométricas estándar para evaluar la capacidad del 
-sistema de imprimir geometrías complejas. Las pruebas incluyeron overhang, 
-stringing y una torre de temperatura. Las Figuras~\ref{fig:overhang} a \ref{fig:torre_temperatura} muestran las piezas obtenidas.
+Se realizaron pruebas geométricas estándar para evaluar la capacidad del sistema de imprimir geometrías complejas. Las pruebas incluyeron voladizos (\textit{overhang}), formación de hilos (\textit{stringing}), una torre de temperatura y el modelo de referencia \textit{3DBenchy}. Las Figuras~\ref{fig:pruebas_overhang_stringing}, \ref{fig:torre_temperatura} y \ref{fig:barco_prueba} muestran las piezas obtenidas.
 
 \begin{figure}[H]
     \centering
@@ -548,7 +407,7 @@ Los escalones correspondientes al rango de \qty{210}{\celsius} a
 \begin{figure}
     \centering
     \includegraphics[width=0.5\linewidth]{barco.jpg}
-    \caption{Barco de prueba}
+    \caption{Pieza de prueba 3DBenchy impresa para evaluar el desempeño del sistema de extrusión.}
     \label{fig:barco_prueba}
 \end{figure}
 
@@ -575,12 +434,7 @@ dimensional.
     \label{fig:evolucion_cubos}
 \end{figure}
 
-\begin{figure}[h]
-    \centering
-    \includegraphics[width=0.5\linewidth]{cubo_negro.jpg}
-    \caption{Cubo de calibración.}
-    \label{fig:cubo}
-\end{figure}
+
 
 
 \textbf{Diagnóstico de humedad en el filamento:} Tras un periodo de 
@@ -610,15 +464,23 @@ se implementó un método de secado utilizando la cama calefactada a
 a montar para imprimir una pieza de prueba, y se observó una recuperación 
 notable en la calidad: desaparecieron las superficies irregulares y la fragilidad de la pieza disminuyó. A partir de este hallazgo, se estableció un procedimiento de almacenamiento de los carretes de filamento en bolsas herméticas con desecante.
 
-\textbf{Diferencias entre marcas de filamento:} El uso de carretes de 
-distintas marcas durante el proyecto evidenció que no todos los filamentos 
-de PLA se comportan de la misma manera. Se observó que el filamento de la 
-marca [COMPLETAR] requería una temperatura de [dato]\,\(^\circ\)C, mientras 
-que el de la marca [COMPLETAR] presentaba mejores resultados a 
-[dato]\,\(^\circ\)C. Esta variación se atribuye a diferencias en la 
-composición química del polímero, los aditivos colorantes y el diámetro real 
-del filamento.
+\textbf{Diferencias entre marcas y carretes de filamento:} El uso de carretes 
+de distintas marcas durante el proyecto evidenció que no todos los filamentos 
+de PLA se comportan de la misma manera. Se observó que un filamento requería 
+una temperatura de \qty{210}{\celsius}, mientras que otro carrete de diferente 
+fabricante presentaba mejores resultados a \qty{195}{\celsius}. Asimismo, se 
+apreciaron variaciones incluso entre carretes de una misma marca (por ejemplo, 
+al cambiar de color o de lote), lo que obligó a ajustar la temperatura y los 
+parámetros del laminador en cada caso. Estas diferencias se atribuyen a
+variaciones en la formulación del polímero, los aditivos o pigmentos 
+utilizados y el diámetro real del filamento. Al realizar el ajuste de los parámetros del laminador se pueden obtener resultados como el visto en la figura (\ref{fig:cubo}), lo que demuestra que sistema puede ajustarse a distintas formulaciones.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{cubo_negro.jpg}
+    \caption{Cubo de calibración.}
+    \label{fig:cubo}
+\end{figure}
 
 \section{Evaluación económica}
 La evaluación económica tiene como propósito determinar la viabilidad del sistema desarrollado frente a alternativas comerciales equivalentes. Para ello, se analizan dos aspectos: el costo de fabricación del equipo y la comparación con impresoras comerciales de gama similar. Los precios se expresan en pesos mexicanos (MXN) y corresponden a cotizaciones obtenidas durante el desarrollo del proyecto. No se incluye el costo de mano de obra, ya que el ensamblaje y la calibración fueron realizados por los autores como parte del trabajo académico. 
@@ -670,7 +532,7 @@ En la Tabla~\ref{tab:costo_fabricacion} se presenta el desglose de los component
 El costo total de fabricación de la impresora custom fue de \$4189 MXN. Este valor incluye únicamente los componentes listados; no se incluyen costos de mano de obra, envío ni herramientas.
 
 \subsection{Comparación con alternativas comerciales}
-Se seleccionaron dos impresoras comerciales de gama similar: Creality Ender 3 V3\cite{creality_ender3v3} y Bambu Lab A1 \cite{bambu_a1}. Ambas ofrecen volúmenes de impresión comparables y están orientadas a usuarios no especializados. La Tabla~\ref{tab:comparacion_de_especificaciones} resume las especificaciones técnicas más relevantes, mientras que la Tabla~\ref{tab:comparacion_costo_comercial} compara los costos totales.
+Se seleccionaron dos impresoras comerciales de gama similar: Creality Ender 3 V3 y Bambu Lab A1. Ambas ofrecen volúmenes de impresión comparables y están orientadas a usuarios no especializados. La Tabla~\ref{tab:comparacion_de_especificaciones} resume las especificaciones técnicas más relevantes, mientras que la Tabla~\ref{tab:comparacion_costo_comercial} compara los costos totales.
 
 \begin{table}[H]
     \centering
@@ -681,13 +543,13 @@ Se seleccionaron dos impresoras comerciales de gama similar: Creality Ender 3 V3
         \toprule
         \textbf{Especificación} & \textbf{Ender 3 V3} & \textbf{Bambu Lab A1} & \textbf{Impresora Custom} \\
         \midrule
-        Volumen de impresión (mm) & 220$\times$220$\times$250 & 256$\times$256$\times$256 & 200$\times$200$\times$180 \\
+        Volumen de impresión (mm) & 220$\times$220$\times$250 & 256$\times$256$\times$256 & 200$\times$200$\times$173 \\
         Dimensiones del equipo (mm) & 349$\times$364$\times$490 & 385$\times$430$\times$410 & 470$\times$520$\times$570 \\
         Peso bruto (kg) & 7.12 & 8.3 & 7.2 \\
         Extrusor directo & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
         Materiales soportados & PLA, PETG, TPU & PLA, PETG, TPU, PVA & PLA \\
         Superficie de impresión & Lámina de acero con recubrimiento PC & Acero + aluminio extruido & Vidrio + aluminio extruido \\
-        Pantalla & 3.2" color con perilla & 3.5" táctil IPS & $\chi$ \\
+        Pantalla & 3.2$"$ color con perilla & 3.5$"$ táctil IPS & $\chi$ \\
         Nivelación automática & $\checkmark$ & $\checkmark$ & $\chi$ \\
         Sensor de filamento & $\chi$ & $\checkmark$ & $\chi$ \\
         Recuperación de energía & $\checkmark$ & $\checkmark$ & $\chi$ \\
@@ -699,8 +561,7 @@ Se seleccionaron dos impresoras comerciales de gama similar: Creality Ender 3 V3
         \bottomrule
     \end{tabularx}
     \vspace{2mm}
-    \footnotesize \textit{Fuente: Especificaciones oficiales de Creality 
-    \cite{creality_ender3v3} y Bambu Lab \cite{bambu_a1}.}
+    \footnotesize \textit{Fuente: Especificaciones oficiales de Creality y Bambu Lab .}
 \end{table}
 
 \begin{table}[H]
@@ -716,7 +577,4 @@ Se seleccionaron dos impresoras comerciales de gama similar: Creality Ender 3 V3
     \end{tabular}
 \end{table}
 
-Los precios de los equipos comerciales corresponden a cotizaciones de tiendas oficiales obtenidas en \textbf{\date{Septiembre de 2026}} y no incluyen costos de envío ni impuestos de importación.
-
-
-\section{Resumen del capitulo}
+Los precios de los equipos comerciales corresponden a cotizaciones de tiendas oficiales obtenidas en \textbf{Septiembre de 2026} y no incluyen costos de envío ni impuestos de importación.

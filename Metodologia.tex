@@ -1,3 +1,5 @@
+\vspace{0.5cm}
+
 El desarrollo experimental se organizó en cuatro etapas: diagnóstico de la plataforma disponible, diseño y fabricación de las modificaciones, integración del sistema y configuración y calibración de los subsistemas. El procedimiento se planteó de forma iterativa, de manera que cada modificación pudiera verificarse antes de incorporarse a la configuración final.
 
 Como etapa preliminar se rehabilitó una impresora 3D de arquitectura cartesiana perteneciente a la institución, que se encontraba fuera de servicio. Una vez operativa, se utilizó como plataforma de referencia para identificar limitaciones del sistema original y como equipo de apoyo para fabricar los prototipos y componentes poliméricos desarrollados durante el proyecto. La evaluación experimental del sistema final se presenta en el capítulo siguiente
@@ -14,7 +16,22 @@ Debido a que el equipo se encontraba fuera de servicio, se realizó una inspecci
 
 También se identificaron piezas poliméricas deterioradas por envejecimiento. El tensor de la correa del eje Y se fracturó durante la manipulación y fue reemplazado junto con su rodamiento. En el sistema de extrusión se sustituyeron el hotend y la boquilla para utilizar filamento de 1.75 mm. El mecanismo de alimentación original se conservó inicialmente con el propósito de poner en operación el equipo y evaluar su comportamiento.
 
-La versión y configuración del firmware instalado originalmente no pudieron identificarse. Por ello se instaló Marlin 2.1.2.1 y se configuraron nuevamente los parámetros básicos de movimiento, temperatura, extrusión y referencia de los ejes. Después de estas intervenciones, la impresora quedó operativa y pudo utilizarse para el diagnóstico y la fabricación de prototipos.
+La versión y configuración del firmware instalado originalmente no pudieron identificarse. Por ello se instaló Marlin 2.1.2.1 mostrado en la Figura \ref{fig:Marlin} y se configuraron nuevamente los parámetros básicos de movimiento, temperatura, extrusión y referencia de los ejes. Después de estas intervenciones, la impresora quedó operativa y pudo utilizarse para el diagnóstico y la fabricación de prototipos. La impresora fue monitoreada con el software Pronterface mostrado en la Figura \ref{fig:Pronterface}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Figuras/Captura_Marlin.jpeg}
+    \caption{Firmware Marlin 2.1.2.1.}
+    \label{fig:Marlin}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Figuras/Pronter_Face.jpeg}
+    \caption{Software Pronterface.}
+    \label{fig:Pronterface}
+\end{figure}
+
 
 \subsection{Limitaciones funcionales observadas}
 
@@ -96,6 +113,13 @@ Una vez rehabilitado el equipo se evaluaron las condiciones que podían limitar 
 
 A partir del diagnóstico se desarrollaron diferentes propuestas para el módulo de extrusión y sus componentes auxiliares. Los modelos tridimensionales y ensamblajes se realizaron en SolidWorks. El proceso fue iterativo: cada propuesta se revisó dimensionalmente y, cuando fue necesario, se fabricó un prototipo para comprobar montaje, interferencias y comportamiento térmico.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuras/SolidWorks.png}
+    \caption{Software SolidWorks.}
+    \label{fig:solidworks}
+\end{figure}
+
 Durante el desarrollo se distinguieron tres iteraciones principales. En la primera se utilizó un soporte para el hotend cuya geometría provenía de una referencia concebida para ABS. Al fabricarlo en PLA, la proximidad con el motor y el bloque calefactor produjo deformación progresiva del soporte. La segunda iteración incorporó una pieza intermedia de aluminio para aumentar la separación térmica; sin embargo, sus dimensiones generaron interferencia con la estructura y redujeron el recorrido disponible. En la tercera iteración se adoptó una configuración más compacta, con separación física entre las fuentes de calor y las piezas poliméricas, base metálica y ventilación forzada.
 
 Además de estas modificaciones estructurales se realizaron correcciones dimensionales, ajustes de relleno de las piezas impresas y cambios menores en la geometría de los conductos. Las iteraciones continuaron hasta obtener una configuración compatible con los requisitos de montaje, separación térmica, recorrido y enfriamiento.
@@ -158,7 +182,8 @@ configuración obtenida se muestra en la Figura~\ref{fig:ensamblaje_final_extrus
 
 
 \subsection{Diseño de componentes auxiliares}
-El diagnóstico también mostró limitaciones mecánicas no asociadas directamente con el hotend. Para atenderlas se diseñaron piezas auxiliares orientadas a incrementar la rigidez de determinadas uniones y facilitar los procedimientos de ajuste. Estos componentes se modelaron en SolidWorks y se fabricaron en PLA mediante FDM.
+El diagnóstico también mostró limitaciones mecánicas no asociadas directamente con el hotend. Para atenderlas se diseñaron piezas auxiliares orientadas a incrementar la rigidez de determinadas uniones y facilitar los procedimientos de ajuste. Estos componentes se modelaron en SolidWorks y se fabricaron en PLA mediante FDM. 
+
 
 \subsubsection{Escuadras de refuerzo}
 En algunas uniones de los perfiles de aluminio se observó juego mecánico. Se diseñaron escuadras de refuerzo para instalarse en los puntos identificados como menos rígidos. La geometría empleada se muestra en la Figura~\ref{fig:estabilizador}.
@@ -171,7 +196,7 @@ En algunas uniones de los perfiles de aluminio se observó juego mecánico. Se d
 \end{figure}
 
 \subsubsection{Tensor de la correa del eje Y}
-El ajuste original de la correa del eje Y requería modificar manualmente su posición durante el ensamblaje. Para facilitar esta operación se desarrolló un tensor ajustable que permite variar la tensión con el sistema ya montado. La geometría se adaptó a las dimensiones de la plataforma a partir de mecanismos utilizados en proyectos de hardware abierto \cite{placeholder_proyecto_open_source}. El mecanismo diseñado se muestra en la Figura~\ref{fig:tensor_eje_x}.
+El ajuste original de la correa del eje Y requería modificar manualmente su posición durante el ensamblaje. Para facilitar esta operación se desarrolló un tensor ajustable que permite variar la tensión con el sistema ya montado. La geometría se adaptó a las dimensiones de la plataforma a partir de mecanismos utilizados en proyectos de hardware abierto \cite{grabcad_prusa_i3_frame}. El mecanismo diseñado se muestra en la Figura~\ref{fig:tensor_eje_x}.
 
 \begin{figure}[H]
     \centering
@@ -203,36 +228,12 @@ La implementación de este elemento contribuyó a mejorar la precisión del proc
 \section{Materiales y métodos de fabricación}
 \subsection{Componentes principales}
 Los componentes empleados para la integración de la plataforma se presentan en la Tabla~\ref{tab:materiales_componentes}. La selección del hotend y del sistema de alimentación respondió a su compatibilidad con filamento de \SI{1.75}{\milli\metre}, disponibilidad comercial y facilidad de reemplazo.
-\begin{table}[htbp]
-    \centering
-    \small % Disminuye un poco la fuente para evitar desbordamientos
-    \caption{Materiales y componentes utilizados en la fabricación de la impresora.}
-    \label{tab:materiales_componentes}
-    % \textwidth fuerza a la tabla a no salirse del margen de la página
-    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.8cm} Y l}
-        \toprule
-        \textbf{Componente} & \textbf{Especificación} & \textbf{Cantidad} \\
-        \midrule
-        Microcontrolador & Arduino Mega & 1 pza. \\
-        Placa de potencia & RAMPS 1.4 & 1 pza. \\
-        Motores paso a paso & NEMA 17 (\qty{1.7}{\A}) & 4 pzas. \\
-        Cables para motor & Longitud de \qty{1}{\m} & 4 pzas. \\
-        Hotend & Ender Creality CR-10, boquilla \qty{0.4}{\mm}, filamento \qty{1.75}{\mm} & 1 pza. \\
-        Cama caliente & Dimensión \qty{214}{\mm} $\times$ \qty{214}{\mm}; \qty{12}{\V} / \qty{24}{\V} & 1 pza. \\
-        Fuente de alimentacion & \qty{12}{\V} - \qty{30}{\A} (\qty{360}{\W}) & 1 pza. \\
-        Controladores de motor & A4988 con disipador térmico & 4 pzas. \\
-        Ventiladores & \qty{12}{\V}, \qty{40}{\mm} & 2 pzas. \\
-        Mecanismo de extrusión & Kit Extrusor MK8 & 1 pza. \\
-        Resortes para cama & Acero; DE: \qty{9.8}{\mm}, DI: \qty{5.45}{\mm}, Altura: \qty{25.3}{\mm} & 4 pzas. \\
-        Tubo de teflón & PTFE translúcido ID: \qty{2}{\mm}, OD: \qty{4}{\mm} & Según montaje \\
-        Microswitch endstop & Con cable conector, \qty{24}{\V}, \qty{1.6}{\mm} $\times$ \qty{3}{\mm} $\times$ \qty{4}{\mm} & 3 pzas. \\
-        correa dentada & GT2 \qty{6}{\mm} (\qty{1}{\m}) & 2 pzas. \\
-        Polea dentada & GT2 20T para banda de \qty{6}{\mm} & 2 pzas. \\
-        Termistor & NTC 100K con cable & 2 pzas. \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
 
+\begin{table}
+ \centering
+    \small
+    \caption{Materiales y componentes utilizados}
+    \label{tab:materiales_componentes}
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.8cm} Y l}
     \toprule
     \textbf{Componente} & \textbf{Especificación} & \textbf{Cantidad} \\
@@ -262,14 +263,23 @@ Los componentes empleados para la integración de la plataforma se presentan en 
     Cableado eléctrico & Cable variado (calibres surtidos para potencia y señales) & Variado \\
     \bottomrule
 \end{tabularx}
-
+\end{table}
 
 
 
 
 \subsection{Fabricación de piezas poliméricas}
 
-Las piezas de geometría específica se fabricaron mediante FDM utilizando la impresora rehabilitada~\ref{subsec:rehabilitacion_impresora}. Los modelos CAD se exportaron en formato STL y se procesaron en Ultimaker Cura 5.12. Se utilizó filamento PLA de 1.75 mm y boquilla de 0.4 mm. Los parámetros generales empleados se presentan en la Tabla~\ref{tab:parametros_impresion}.
+Las piezas de geometría específica se fabricaron mediante FDM utilizando la impresora rehabilitada~\ref{subsec:rehabilitacion_impresora}. Los modelos CAD se exportaron en formato STL y se procesaron en Ultimaker Cura 5.12 mostrado en la figura~\ref{fig:Software_de_laminacion}. Se utilizó filamento PLA de 1.75 mm y boquilla de 0.4 mm. Los parámetros generales empleados se presentan en la Tabla~\ref{tab:parametros_impresion}.
+
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\linewidth]{Figuras/Captura_laminador_CURA.jpeg}
+\caption{Software de Laminación Ultimaker Cura 5.12.}
+\label{fig:Software_de_laminacion}
+\end{figure}
 
 \begin{table}[H]
     \centering
@@ -334,7 +344,7 @@ También se incorporaron el cartucho calefactor, el termistor y los conductores 
 
 Concluido el ensamblaje se configuró el sistema de control y se calibraron los mecanismos de movimiento, la alimentación de filamento y el control térmico. Estas actividades se realizaron antes de las pruebas de impresión con el propósito de establecer parámetros de operación reproducibles.
 
-\subsection{Configuración del firmware REVISAR}
+\subsection{Configuración del firmware}
 La electrónica utiliza un Arduino Mega con tarjeta RAMPS 1.4. Sobre esta plataforma se instaló Marlin 2.1.2.1 \cite{marlin_firmware} y se configuraron desde cero los parámetros correspondientes a los ejes X, Y y Z, el extrusor, los sensores de temperatura, los calentadores, los ventiladores y los interruptores de límite.
 
 Los valores iniciales de pasos por unidad se calcularon a partir de las características de los motores y de los mecanismos de transmisión. Antes de activar los calentadores se comprobaron individualmente los movimientos de los ejes, verificando el sentido de desplazamiento, la actuación de los finales de carrera y la ausencia de interferencias mecánicas.
@@ -343,7 +353,7 @@ Los valores iniciales de pasos por unidad se calcularon a partir de las caracter
 \label{sec:calibracion_del_sistema_de_movimiento}
 
 Para verificar la correspondencia entre desplazamiento programado y desplazamiento real se realizaron pruebas independientes en X, Y y Z. En cada eje se ordenaron diez desplazamientos consecutivos de 10 mm en el mismo sentido, equivalentes a 100 mm programados. La distancia total recorrida se midió y se comparó con la solicitada.
-Cuando se detectó una diferencia, el parámetro de pasos por milímetro se corrigió mediante la ecuacion~\ref{eq:sistema_mecanico_pasos} de la subseccion~\ref{subsec:sistema_mecanico y posicionamiento}.
+Cuando se detectó una diferencia, el parámetro de pasos por milímetro se corrigió mediante la ecuación (~\ref{eq:sistema_mecanico_pasos}).
 
 
 
@@ -351,7 +361,7 @@ Cuando se detectó una diferencia, el parámetro de pasos por milímetro se corr
 \label{sec:calibracion_extrusor}
 La calibración del extrusor se realizó para establecer la correspondencia entre la longitud de filamento solicitada y la longitud realmente suministrada. Para aislar la respuesta del mecanismo de alimentación se retiró el hotend durante esta prueba. Se marcó una referencia sobre el filamento y se ordenaron 5 muestras de 100 mm.
 
-Se enlistaron las mediciones correspondientes, obteniendo un promedio y el valor de pasos por milímetro se corrigió mediante la ecuación~\ref{eq:pasos_mm_movimiento}, sustituyendo el desplazamiento del eje por la longitud de filamento. Después de incorporar el nuevo valor al firmware se realizó una prueba adicional de verificación.
+Se enlistaron las mediciones correspondientes, obteniendo un promedio y el valor de pasos por milímetro se corrigió mediante la ecuación (\ref{eq:pasos_mm_movimiento}), sustituyendo el desplazamiento del eje por la longitud de filamento. Después de incorporar el nuevo valor al firmware se realizó una prueba adicional de verificación.
 
 \subsection{Ajuste del control térmico}
 \label{sec:calibracion_termica}
@@ -365,18 +375,33 @@ Una vez configurada y calibrada la plataforma se estableció un conjunto de prue
 \subsection{Evaluación del posicionamiento y la extrusión}
 La precisión de movimiento se evaluó comparando distancias programadas con distancias medidas en cada eje. Para el extrusor se comparó una longitud programada de filamento con la longitud efectivamente suministrada. En ambos casos se calculó el error absoluto y el error relativo porcentual respecto al valor programado. 
 
-\subsection{Evacuación térmica REVISAR}
-Para el hotend y la cama se registraron la temperatura programada, la temperatura alcanzada, el tiempo necesario para alcanzar la condición de operación y la variación observada una vez alcanzado el régimen estable. Para evaluar el sistema de disipación del hotend se realizaron mediciones de temperatura en el disipador manteniendo constante la temperatura del bloque calefactor y modificando la configuración de ventilación. La posición del sensor se mantuvo fija entre pruebas para conservar condiciones comparables.
+\subsection{Evaluación de respuesta térmica}
+Para caracterizar el comportamiento dinámico y estático de los elementos calefactores (\textit{hotend} y cama caliente), se implementó un protocolo de registro automatizado utilizando las capacidades de depuración y monitoreo del software Printrun. El procedimiento metodológico consistió en las siguientes etapas:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuras/Diagrama_medicion.png}
+    \caption{Diagrama de interconexión electrónica para obtención de datos.}
+    \label{fig:diagrama_obtencion de datos}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Adquisición de datos:} Activación del almacenamiento de registros de comunicación serial (\textit{log}) en Printrun para capturar de forma continua y con marca temporal los reportes de temperatura emitidos por el firmware.
+    \item \textbf{Ensayo térmico:} Envío de la instrucción de calentamiento hacia la temperatura de consigna establecida para el \textit{hotend}, permitiendo que el sistema evolucione libremente desde la temperatura ambiente hasta alcanzar el estado estacionario.
+    \item \textbf{Procesamiento de registros:} Extracción y limpieza de los datos crudos contenidos en el archivo de texto generado mediante un script desarrollado en Python, aislando las variables de tiempo y temperatura medida.
+    \item \textbf{Análisis y representación gráfica:} Procesamiento numérico de la curva transitoria mediante un segundo script en Python para determinar parámetros clave de desempeño del sistema de control, tales como el tiempo de subida y la fluctuación residual en régimen permanente.
+\end{enumerate}
 
 \subsection{Evaluación dimensional y de calidad de impresión}
 La precisión dimensional se evaluó mediante piezas de geometría conocida. Las dimensiones obtenidas se midieron sobre los ejes X, Y y Z y se compararon con las dimensiones nominales del modelo. El análisis se complementó con una inspección visual de defectos de impresión, incluyendo presencia de hilos, deformación de la base y patrones asociados con vibración.
 
 También se contemplaron pruebas geométricas destinadas a observar el comportamiento en voladizos, puentes y movimientos con retracción. Las condiciones de laminado utilizadas en cada ensayo deben mantenerse registradas para permitir una comparación reproducible entre las piezas.
 
-\subsection{Evacuación económica}
+\subsection{Evaluación económica}
 La evaluación económica se planteó a partir del costo de los componentes utilizados en la construcción e integración de la plataforma. Para la comparación con alternativas comerciales se considerarán equipos con volumen de impresión y aplicación general comparables. El costo de mano de obra no se incorpora al costo de fabricación, ya que el diseño, ensamblaje y calibración fueron realizados por el autor como parte del trabajo académico. Los precios, modelos comerciales y fecha de consulta se presentan en el capítulo de resultados.
-
-\section{Resumen del capitulo}
+\begin{comment}
+    \section{Resumen del capitulo}
 El procedimiento descrito permitió transformar una plataforma de manufactura aditiva inicial que se encontraba fuera de servicio en un sistema plenamente funcional. El diagnóstico integral reveló múltiples fallas críticas, entre ellas componentes estructurales rotos, controladores de motor averiados, un estado de firmware desconocido y limitaciones operativas generales. Para superar estas deficiencias, se llevó a cabo una intervención correctiva y de rediseño profundo que incluyó: el diseño y fabricación de piezas personalizadas para dotar al chasis de mayor rigidez estructural, la sustitución de los interruptores de límite de carrera por dispositivos más modernos y precisos, y el desarrollo e implementación de un sistema de extrusión completamente nuevo. 
 
 Una vez superadas las limitaciones de la plataforma original y reinstalado el firmware adecuado, se procedió a la configuración y calibración rigurosa de los subsistemas mecánicos, térmicos y de control. Este esfuerzo de rehabilitación no solo recuperó la operatividad de la máquina, sino que consolidó la infraestructura técnica necesaria para los procesos posteriores de manufactura y validación. El capítulo siguiente presenta y discute los resultados obtenidos mediante estos procedimientos de integración y puesta a punto.
+\end{comment}
