@@ -120,7 +120,7 @@ A partir del diagnóstico se desarrollaron diferentes propuestas para el módulo
     \label{fig:solidworks}
 \end{figure}
 
-Durante el desarrollo se distinguieron tres iteraciones principales. En la primera se utilizó un soporte para el hotend cuya geometría provenía de una referencia concebida para ABS. Al fabricarlo en PLA, la proximidad con el motor y el bloque calefactor produjo deformación progresiva del soporte. La segunda iteración incorporó una pieza intermedia de aluminio para aumentar la separación térmica; sin embargo, sus dimensiones generaron interferencia con la estructura y redujeron el recorrido disponible. En la tercera iteración se adoptó una configuración más compacta, con separación física entre las fuentes de calor y las piezas poliméricas, base metálica y ventilación forzada.
+Durante el desarrollo se distinguieron tres iteraciones principales. En la primera se utilizó un soporte para el \textit{hotend} cuya geometría provenía de una referencia concebida para ABS. Al fabricarlo en PLA, la proximidad con el motor y el bloque calefactor produjo deformación progresiva del soporte. La segunda iteración incorporó una pieza intermedia de aluminio para aumentar la separación térmica; sin embargo, sus dimensiones generaron interferencia con la estructura y redujeron el recorrido disponible. En la tercera iteración se adoptó una configuración más compacta, con separación física entre las fuentes de calor y las piezas poliméricas, base metálica y ventilación forzada.
 
 Además de estas modificaciones estructurales se realizaron correcciones dimensionales, ajustes de relleno de las piezas impresas y cambios menores en la geometría de los conductos. Las iteraciones continuaron hasta obtener una configuración compatible con los requisitos de montaje, separación térmica, recorrido y enfriamiento.
 
@@ -154,7 +154,7 @@ Para limitar la propagación de calor hacia la zona fría del hotend se diseñó
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\linewidth]{Figuras_Digitales/Untitled Project (2).png}
-    \caption{Conducto diseñado para el enfriamiento del disipador del hotend.}
+    \caption{Conducto diseñado para el enfriamiento del disipador del \textit{hotend}.}
     \label{fig:enfriador_hotend}
 \end{figure}
 
@@ -218,7 +218,7 @@ La implementación de este elemento contribuyó a mejorar la precisión del proc
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\linewidth]{Figuras_Digitales/Calibrador de altura.png}
-    \caption{Sistema de ajuste para finales de carrera}
+    \caption{Sistema de ajuste para finales de carrera.}
     \label{fig:calibrador_altura}
 \end{figure}
 
@@ -227,7 +227,7 @@ La implementación de este elemento contribuyó a mejorar la precisión del proc
 
 \section{Materiales y métodos de fabricación}
 \subsection{Componentes principales}
-Los componentes empleados para la integración de la plataforma se presentan en la Tabla~\ref{tab:materiales_componentes}. La selección del hotend y del sistema de alimentación respondió a su compatibilidad con filamento de \SI{1.75}{\milli\metre}, disponibilidad comercial y facilidad de reemplazo.
+Los componentes empleados para la integración de la plataforma se presentan en la Tabla~\ref{tab:materiales_componentes}. La selección del \textit{hotend} y del sistema de alimentación respondió a su compatibilidad con filamento de \SI{1.75}{\milli\metre}, disponibilidad comercial y facilidad de reemplazo.
 
 \begin{table}
  \centering
@@ -270,7 +270,7 @@ Los componentes empleados para la integración de la plataforma se presentan en 
 
 \subsection{Fabricación de piezas poliméricas}
 
-Las piezas de geometría específica se fabricaron mediante FDM utilizando la impresora rehabilitada~\ref{subsec:rehabilitacion_impresora}. Los modelos CAD se exportaron en formato STL y se procesaron en Ultimaker Cura 5.12 mostrado en la figura~\ref{fig:Software_de_laminacion}. Se utilizó filamento PLA de 1.75 mm y boquilla de 0.4 mm. Los parámetros generales empleados se presentan en la Tabla~\ref{tab:parametros_impresion}.
+Las piezas de geometría específica se fabricaron mediante FDM utilizando la impresora rehabilitada~\ref{subsec:rehabilitacion_impresora}. Los modelos CAD se exportaron en formato STL y se procesaron en Ultimaker Cura 5.12 mostrado en la Figura~\ref{fig:Software_de_laminacion}. Se utilizó filamento PLA de 1.75 mm y boquilla de 0.4 mm. Los parámetros generales empleados se presentan en la Tabla~\ref{tab:parametros_impresion}.
 
 
 
@@ -353,7 +353,7 @@ Los valores iniciales de pasos por unidad se calcularon a partir de las caracter
 \label{sec:calibracion_del_sistema_de_movimiento}
 
 Para verificar la correspondencia entre desplazamiento programado y desplazamiento real se realizaron pruebas independientes en X, Y y Z. En cada eje se ordenaron diez desplazamientos consecutivos de 10 mm en el mismo sentido, equivalentes a 100 mm programados. La distancia total recorrida se midió y se comparó con la solicitada.
-Cuando se detectó una diferencia, el parámetro de pasos por milímetro se corrigió mediante la ecuación (~\ref{eq:sistema_mecanico_pasos}).
+Cuando se detectó una diferencia, el parámetro de pasos por milímetro se corrigió mediante la ecuación ~\eqref{eq:sistema_mecanico_pasos}.
 
 
 
@@ -361,7 +361,7 @@ Cuando se detectó una diferencia, el parámetro de pasos por milímetro se corr
 \label{sec:calibracion_extrusor}
 La calibración del extrusor se realizó para establecer la correspondencia entre la longitud de filamento solicitada y la longitud realmente suministrada. Para aislar la respuesta del mecanismo de alimentación se retiró el hotend durante esta prueba. Se marcó una referencia sobre el filamento y se ordenaron 5 muestras de 100 mm.
 
-Se enlistaron las mediciones correspondientes, obteniendo un promedio y el valor de pasos por milímetro se corrigió mediante la ecuación (\ref{eq:pasos_mm_movimiento}), sustituyendo el desplazamiento del eje por la longitud de filamento. Después de incorporar el nuevo valor al firmware se realizó una prueba adicional de verificación.
+Se enlistaron las mediciones correspondientes, obteniendo un promedio y el valor de pasos por milímetro se corrigió mediante la ecuación \eqref{eq:pasos_mm_movimiento}, sustituyendo el desplazamiento del eje por la longitud de filamento. Después de incorporar el nuevo valor al firmware se realizó una prueba adicional de verificación.
 
 \subsection{Ajuste del control térmico}
 \label{sec:calibracion_termica}
@@ -369,7 +369,7 @@ La regulación térmica se ajustó para el hotend y la cama calefactada utilizan
 
 Después de la sintonización se verificó el comportamiento térmico durante la operación de la impresora. Las constantes finales, las temperaturas alcanzadas, los tiempos de calentamiento y la variación en estado estable se presentan en el capítulo de resultados.
 
-\section{Protocolo de evacuación experimental}
+\section{Protocolo de evaluación experimental}
 Una vez configurada y calibrada la plataforma se estableció un conjunto de pruebas para evaluar el sistema final. Los resultados se reservan para el capítulo siguiente; en esta sección se definen únicamente las variables y procedimientos de medición.
 
 \subsection{Evaluación del posicionamiento y la extrusión}
